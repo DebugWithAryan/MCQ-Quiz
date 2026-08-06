@@ -1,0 +1,157 @@
+package com.mcqquiz.app.presentation.theme
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
+import com.mcqquiz.app.domain.model.AppTheme
+
+data class StreakPalette(
+    val active: Color,
+    val onActive: Color,
+    val container: Color,
+    val border: Color,
+    val inactive: Color,
+)
+
+data class ThemePalette(
+    val primary: Color,
+    val primaryContainer: Color,
+    val onPrimaryContainer: Color,
+    val secondary: Color,
+    val secondaryContainer: Color,
+    val background: Color,
+    val surface: Color,
+    val surfaceVariant: Color,
+    val onBackground: Color,
+    val onSurfaceVariant: Color,
+    val outline: Color,
+    val gradientTop: Color,
+    val gradientMid: Color,
+    val gradientBottom: Color,
+    val streak: StreakPalette,
+    val correct: Color,
+    val wrong: Color,
+)
+
+fun paletteFor(theme: AppTheme): ThemePalette = when (theme) {
+    AppTheme.PURPLE -> ThemePalette(
+        primary = Color(0xFF6C4AB6),
+        primaryContainer = Color(0xFFEDE7F6),
+        onPrimaryContainer = Color(0xFF3D2566),
+        secondary = Color(0xFF26A69A),
+        secondaryContainer = Color(0xFFB2DFDB),
+        background = Color(0xFFFEF7FF),
+        surface = Color(0xFFFFFFFF),
+        surfaceVariant = Color(0xFFF5F0FA),
+        onBackground = Color(0xFF1A1523),
+        onSurfaceVariant = Color(0xFF5C5470),
+        outline = Color(0xFFD8CCE8),
+        gradientTop = Color(0xFFF3EEFF),
+        gradientMid = Color(0xFFFEF7FF),
+        gradientBottom = Color(0xFFE8F4FD),
+        streak = StreakPalette(
+            active = Color(0xFFE65100),
+            onActive = Color(0xFFBF360C),
+            container = Color(0xFFFFF3E0),
+            border = Color(0xFFFFB74D),
+            inactive = Color(0xFF8E8E93),
+        ),
+        correct = Color(0xFF2E7D32),
+        wrong = Color(0xFFD32F2F),
+    )
+    AppTheme.OCEAN -> ThemePalette(
+        primary = Color(0xFF0277BD),
+        primaryContainer = Color(0xFFE1F5FE),
+        onPrimaryContainer = Color(0xFF01579B),
+        secondary = Color(0xFF00838F),
+        secondaryContainer = Color(0xFFB2EBF2),
+        background = Color(0xFFF5FBFF),
+        surface = Color(0xFFFFFFFF),
+        surfaceVariant = Color(0xFFE8F4F8),
+        onBackground = Color(0xFF0D1B2A),
+        onSurfaceVariant = Color(0xFF486581),
+        outline = Color(0xFFB3D4E8),
+        gradientTop = Color(0xFFE3F2FD),
+        gradientMid = Color(0xFFF5FBFF),
+        gradientBottom = Color(0xFFE0F7FA),
+        streak = StreakPalette(
+            active = Color(0xFFEF6C00),
+            onActive = Color(0xFFE65100),
+            container = Color(0xFFFFF3E0),
+            border = Color(0xFFFF9800),
+            inactive = Color(0xFF78909C),
+        ),
+        correct = Color(0xFF00695C),
+        wrong = Color(0xFFC62828),
+    )
+    AppTheme.SUNSET -> ThemePalette(
+        primary = Color(0xFFE65100),
+        primaryContainer = Color(0xFFFFE0B2),
+        onPrimaryContainer = Color(0xFFBF360C),
+        secondary = Color(0xFFD84315),
+        secondaryContainer = Color(0xFFFFCCBC),
+        background = Color(0xFFFFFBF7),
+        surface = Color(0xFFFFFFFF),
+        surfaceVariant = Color(0xFFFFF3E0),
+        onBackground = Color(0xFF3E2723),
+        onSurfaceVariant = Color(0xFF795548),
+        outline = Color(0xFFFFCC80),
+        gradientTop = Color(0xFFFFF3E0),
+        gradientMid = Color(0xFFFFFBF7),
+        gradientBottom = Color(0xFFFFE0B2),
+        streak = StreakPalette(
+            active = Color(0xFF1565C0),
+            onActive = Color(0xFF0D47A1),
+            container = Color(0xFFE3F2FD),
+            border = Color(0xFF42A5F5),
+            inactive = Color(0xFF8D6E63),
+        ),
+        correct = Color(0xFF2E7D32),
+        wrong = Color(0xFFB71C1C),
+    )
+    AppTheme.FOREST -> ThemePalette(
+        primary = Color(0xFF2E7D32),
+        primaryContainer = Color(0xFFC8E6C9),
+        onPrimaryContainer = Color(0xFF1B5E20),
+        secondary = Color(0xFF558B2F),
+        secondaryContainer = Color(0xFFDCEDC8),
+        background = Color(0xFFF7FBF7),
+        surface = Color(0xFFFFFFFF),
+        surfaceVariant = Color(0xFFE8F5E9),
+        onBackground = Color(0xFF1B2E1B),
+        onSurfaceVariant = Color(0xFF4E6B4E),
+        outline = Color(0xFFA5D6A7),
+        gradientTop = Color(0xFFE8F5E9),
+        gradientMid = Color(0xFFF7FBF7),
+        gradientBottom = Color(0xFFDCEDC8),
+        streak = StreakPalette(
+            active = Color(0xFFFF8F00),
+            onActive = Color(0xFFE65100),
+            container = Color(0xFFFFF8E1),
+            border = Color(0xFFFFCA28),
+            inactive = Color(0xFF81C784),
+        ),
+        correct = Color(0xFF1B5E20),
+        wrong = Color(0xFFC62828),
+    )
+}
+
+fun ThemePalette.toColorScheme(): ColorScheme = lightColorScheme(
+    primary = primary,
+    onPrimary = Color.White,
+    primaryContainer = primaryContainer,
+    onPrimaryContainer = onPrimaryContainer,
+    secondary = secondary,
+    onSecondary = Color.White,
+    secondaryContainer = secondaryContainer,
+    onSecondaryContainer = onPrimaryContainer,
+    background = background,
+    onBackground = onBackground,
+    surface = surface,
+    onSurface = onBackground,
+    surfaceVariant = surfaceVariant,
+    onSurfaceVariant = onSurfaceVariant,
+    outline = outline,
+    outlineVariant = outline.copy(alpha = 0.5f),
+    error = wrong,
+)

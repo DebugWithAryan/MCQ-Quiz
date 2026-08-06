@@ -3,7 +3,9 @@ package com.mcqquiz.app.di
 import com.mcqquiz.app.BuildConfig
 import com.mcqquiz.app.data.remote.QuizApiService
 import com.mcqquiz.app.data.repository.QuizRepositoryImpl
+import com.mcqquiz.app.data.repository.SettingsRepositoryImpl
 import com.mcqquiz.app.domain.repository.QuizRepository
+import com.mcqquiz.app.domain.repository.SettingsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -71,4 +73,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindQuizRepository(impl: QuizRepositoryImpl): QuizRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(impl: SettingsRepositoryImpl): SettingsRepository
 }

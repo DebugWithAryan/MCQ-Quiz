@@ -31,6 +31,7 @@ android {
                 "\"https://gist.githubusercontent.com/dr-samrat/53846277a8fcb034e482906ccc0d12b2/raw\""
             )
             buildConfigField("Long", "SPLASH_DELAY_MS", "800L")
+            buildConfigField("int", "QUESTION_TIME_LIMIT_SEC", "45")
         }
         create("prod") {
             dimension = "environment"
@@ -40,6 +41,7 @@ android {
                 "\"https://gist.githubusercontent.com/dr-samrat/53846277a8fcb034e482906ccc0d12b2/raw\""
             )
             buildConfigField("Long", "SPLASH_DELAY_MS", "1500L")
+            buildConfigField("int", "QUESTION_TIME_LIMIT_SEC", "30")
         }
     }
 
@@ -73,6 +75,7 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.compose.animation)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
@@ -86,4 +89,5 @@ dependencies {
     implementation(libs.okhttp.logging)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.datastore.preferences)
 }
